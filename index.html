@@ -1,0 +1,371 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PaperNest | Your Study Essentials</title>
+<style>
+:root {
+  --cream:#fbf7f0;
+  --pink:#efd8d4;
+  --brown:#604b43;
+  --dark:#302824;
+  --white:#fff;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+body {
+  font-family:Arial,sans-serif;
+  background:var(--cream);
+  color:var(--dark);
+  line-height:1.6;
+}
+header {
+  background:var(--white);
+  padding:18px 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  border-bottom:1px solid #eee4dc;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.logo {font-family:Georgia,serif;font-size:27px;color:var(--brown);font-weight:bold}
+nav {display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+nav a {color:var(--dark);text-decoration:none;font-size:14px}
+nav a:hover {color:#a36e70}
+button {
+  cursor:pointer;
+  border:0;
+  border-radius:6px;
+  padding:11px 17px;
+  background:var(--brown);
+  color:white;
+  font-size:14px;
+}
+button:hover {opacity:.85}
+.hero {
+  padding:75px 8%;
+  display:grid;
+  grid-template-columns:1.2fr 1fr;
+  align-items:center;
+  gap:35px;
+  background:#f2e4dc;
+}
+.hero h1 {font-family:Georgia,serif;font-size:clamp(36px,5vw,58px);line-height:1.15;color:var(--brown);margin-bottom:18px}
+.hero p {font-size:17px;margin-bottom:24px;max-width:520px}
+.hero-art {
+  min-height:270px;
+  border-radius:18px;
+  background:#e6c8c1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:100px;
+}
+section {padding:55px 7%}
+.section-title {text-align:center;margin-bottom:30px}
+.section-title h2 {font-family:Georgia,serif;color:var(--brown);font-size:32px}
+.section-title p {color:#766b64;margin-top:7px}
+.categories {display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.categories button {background:#eadbd2;color:var(--brown)}
+.categories button.active {background:var(--brown);color:white}
+.products {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:22px;
+}
+.product {
+  background:white;
+  border:1px solid #eee5de;
+  border-radius:12px;
+  overflow:hidden;
+  padding-bottom:17px;
+}
+.product-art {
+  height:145px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:65px;
+  background:#f3e8e1;
+}
+.product h3 {font-size:17px;padding:13px 14px 3px}
+.product p {font-size:13px;color:#766b64;padding:0 14px;min-height:38px}
+.price {font-weight:bold;color:var(--brown);padding:9px 14px}
+.product button {margin-left:14px}
+.info-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.info-card {background:white;border:1px solid #eee5de;border-radius:12px;padding:24px}
+.info-card h3 {color:var(--brown);margin-bottom:8px}
+#cart {background:#f1e5dd}
+.cart-row {display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #ddcfc5;align-items:center}
+.cart-row button {padding:6px 10px}
+.cart-total {font-size:20px;font-weight:bold;text-align:right;margin:20px 0}
+form {display:grid;gap:12px;max-width:600px;margin:auto}
+input,textarea,select {
+  padding:12px;
+  border:1px solid #d8c9bf;
+  border-radius:6px;
+  font:inherit;
+  width:100%;
+  background:white;
+}
+textarea {min-height:100px}
+.notice {background:#fff3d9;padding:13px;border-radius:7px;font-size:13px;margin-bottom:18px}
+footer {background:var(--brown);color:white;text-align:center;padding:28px 15px}
+footer p {font-size:13px;margin-top:5px}
+.empty {text-align:center;padding:20px;color:#766b64}
+@media(max-width:700px) {
+  .hero {grid-template-columns:1fr;padding:48px 7%}
+  .hero-art {min-height:180px}
+  header {position:static}
+  nav {gap:12px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">PaperNest ♡</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#shop">Shop</a>
+    <a href="#business">Bulk Orders</a>
+    <a href="#about">About</a>
+    <a href="#cart">Cart (<span id="cart-count">0</span>)</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div>
+    <h1>Make Every Page Beautiful.</h1>
+    <p>Your little corner for notebooks, planners, pens and everything that makes studying and working more enjoyable.</p>
+    <a href="#shop"><button>Explore Our Collection →</button></a>
+  </div>
+  <div class="hero-art">📚 ✏️ 🌷</div>
+</section>
+
+<section id="shop">
+  <div class="section-title">
+    <h2>Our Collection</h2>
+    <p>Thoughtful stationery for study, work and creativity.</p>
+  </div>
+  <div class="categories" id="categories">
+    <button class="active" data-category="All">All Products</button>
+    <button data-category="Stationery">Stationery</button>
+    <button data-category="Planning">Planning</button>
+    <button data-category="Accessories">Accessories</button>
+    <button data-category="Bundles">Bundles</button>
+  </div>
+  <div class="products" id="products"></div>
+</section>
+
+<section id="business" style="background:#f2e4dc">
+  <div class="section-title">
+    <h2>PaperNest for Businesses</h2>
+    <p>Stationery solutions for schools, universities and offices.</p>
+  </div>
+  <div class="info-grid">
+    <div class="info-card">
+      <h3>Bulk Discounts</h3>
+      <p>Special sample pricing for larger stationery orders.</p>
+    </div>
+    <div class="info-card">
+      <h3>Corporate Packages</h3>
+      <p>Convenient stationery bundles for teams and workplaces.</p>
+    </div>
+    <div class="info-card">
+      <h3>Easy Enquiries</h3>
+      <p>Send us your requirements to request a bulk quotation.</p>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:22px">
+    <a href="#bulk-form"><button>Request a Bulk Quote</button></a>
+  </div>
+</section>
+
+<section id="bulk-form">
+  <div class="section-title">
+    <h2>Business Enquiry</h2>
+    <p>Tell us what your school, office or organisation needs.</p>
+  </div>
+  <div class="notice">Demo form: information is not sent to a real business or stored on a server.</div>
+  <form id="business-form">
+    <input required placeholder="Organisation name">
+    <input required placeholder="Contact person">
+    <input type="email" required placeholder="Email address">
+    <select required>
+      <option value="">Choose organisation type</option>
+      <option>School or College</option>
+      <option>University</option>
+      <option>Office or Company</option>
+      <option>Other</option>
+    </select>
+    <textarea required placeholder="Products and quantities required"></textarea>
+    <button type="submit">Submit Demo Enquiry</button>
+  </form>
+</section>
+
+<section id="cart">
+  <div class="section-title">
+    <h2>Your Shopping Basket</h2>
+    <p>Review your selected stationery items.</p>
+  </div>
+  <div id="cart-items"></div>
+  <div class="cart-total" id="cart-total">Total: Rs. 0</div>
+  <div style="text-align:center">
+    <button id="checkout-button">Proceed to Checkout</button>
+  </div>
+</section>
+
+<section id="checkout">
+  <div class="section-title">
+    <h2>Demo Checkout</h2>
+    <p>Complete a sample order for the PaperNest store demonstration.</p>
+  </div>
+  <div class="notice">Academic demo only. No real payment will be taken. Do not enter real personal or payment information.</div>
+  <form id="checkout-form">
+    <input required placeholder="Sample customer name">
+    <input type="email" required placeholder="Sample email (use a fictional address)">
+    <input required placeholder="Sample delivery address (fictional)">
+    <select required>
+      <option value="">Select demo payment method</option>
+      <option>Cash on Delivery (Demo)</option>
+      <option>Test Payment (No real transaction)</option>
+    </select>
+    <button type="submit">Place Demo Order</button>
+  </form>
+  <div id="order-message" style="text-align:center;margin-top:18px"></div>
+</section>
+
+<section id="about" style="background:#f2e4dc">
+  <div class="section-title">
+    <h2>Our Story</h2>
+  </div>
+  <div style="max-width:750px;margin:auto;text-align:center">
+    <p>PaperNest is a student-focused stationery store concept created to make everyday studying and working more organised, creative and enjoyable. We serve individual customers as well as schools, universities and offices through convenient shopping and bulk-order options.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="logo" style="color:white">PaperNest ♡</div>
+  <p>Your Study Essentials</p>
+  <p>Academic E-Commerce Demo Store | No real transactions</p>
+  <p>© 2026 PaperNest</p>
+</footer>
+
+<script>
+const products = [
+  {id:1,name:"Classic Notebook",category:"Stationery",price:350,emoji:"📓",desc:"A simple notebook for everyday notes."},
+  {id:2,name:"Gel Pen",category:"Stationery",price:100,emoji:"🖊️",desc:"Smooth writing for study and work."},
+  {id:3,name:"Highlighter Set",category:"Stationery",price:400,emoji:"🖍️",desc:"Add colour to your important notes."},
+  {id:4,name:"Sticky Notes",category:"Stationery",price:200,emoji:"🗒️",desc:"Little reminders to stay organised."},
+  {id:5,name:"Weekly Planner",category:"Planning",price:500,emoji:"📅",desc:"Plan your week one day at a time."},
+  {id:6,name:"Journal",category:"Planning",price:600,emoji:"📔",desc:"A space for thoughts and ideas."},
+  {id:7,name:"Pencil Pouch",category:"Accessories",price:450,emoji:"👝",desc:"Keep your stationery together."},
+  {id:8,name:"Bookmark Set",category:"Accessories",price:150,emoji:"🔖",desc:"A pretty companion for your books."},
+  {id:9,name:"Desk Organizer",category:"Accessories",price:700,emoji:"🗃️",desc:"Keep your workspace neat."},
+  {id:10,name:"Student Study Kit",category:"Bundles",price:1200,emoji:"🎁",desc:"A useful stationery starter bundle."},
+  {id:11,name:"Office Stationery Kit",category:"Bundles",price:2500,emoji:"📦",desc:"A sample package for office essentials."}
+];
+
+let cart = [];
+
+const money = amount => "Rs. " + amount.toLocaleString("en-PK");
+
+function showProducts(category="All") {
+  const filtered = category==="All" ? products : products.filter(p=>p.category===category);
+  document.getElementById("products").innerHTML = filtered.map(p=>`
+    <article class="product">
+      <div class="product-art">${p.emoji}</div>
+      <h3>${p.name}</h3>
+      <p>${p.desc}</p>
+      <div class="price">${money(p.price)}</div>
+      <button onclick="addToCart(${p.id})">Add to Cart</button>
+    </article>
+  `).join("");
+}
+
+function addToCart(id) {
+  const item=cart.find(p=>p.id===id);
+  if(item) item.qty++;
+  else cart.push({...products.find(p=>p.id===id),qty:1});
+  showCart();
+}
+
+function changeQty(id,amount) {
+  const item=cart.find(p=>p.id===id);
+  if(!item)return;
+  item.qty+=amount;
+  if(item.qty<=0)cart=cart.filter(p=>p.id!==id);
+  showCart();
+}
+
+function showCart() {
+  const container=document.getElementById("cart-items");
+  document.getElementById("cart-count").textContent=cart.reduce((s,p)=>s+p.qty,0);
+  if(!cart.length) {
+    container.innerHTML='<div class="empty">Your basket is empty. Explore our collection!</div>';
+  } else {
+    container.innerHTML=cart.map(p=>`
+      <div class="cart-row">
+        <div><strong>${p.name}</strong><br>${money(p.price)} × ${p.qty}</div>
+        <div>
+          <button onclick="changeQty(${p.id},-1)">−</button>
+          <strong>${p.qty}</strong>
+          <button onclick="changeQty(${p.id},1)">+</button>
+          <button onclick="changeQty(${p.id},-${p.qty})">Remove</button>
+        </div>
+      </div>
+    `).join("");
+  }
+  document.getElementById("cart-total").textContent=
+    "Total: "+money(cart.reduce((s,p)=>s+p.price*p.qty,0));
+}
+
+document.querySelectorAll(".categories button").forEach(button=>{
+  button.addEventListener("click",()=>{
+    document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
+    button.classList.add("active");
+    showProducts(button.dataset.category);
+  });
+});
+
+document.getElementById("checkout-button").addEventListener("click",()=>{
+  if(!cart.length) {
+    alert("Your basket is empty. Please add a product first.");
+    return;
+  }
+  document.getElementById("checkout").scrollIntoView({behavior:"smooth"});
+});
+
+document.getElementById("checkout-form").addEventListener("submit",event=>{
+  event.preventDefault();
+  if(!cart.length) {
+    alert("Please add a product to your basket first.");
+    return;
+  }
+  const total=money(cart.reduce((s,p)=>s+p.price*p.qty,0));
+  document.getElementById("order-message").innerHTML=
+    "<h3>Thank you! Your demo order has been placed.</h3><p>Sample order total: "+total+"</p><p>No real payment or order processing has taken place.</p>";
+  cart=[];
+  showCart();
+  event.target.reset();
+});
+
+document.getElementById("business-form").addEventListener("submit",event=>{
+  event.preventDefault();
+  alert("Thank you! Your demo business enquiry has been submitted. No information was sent or saved.");
+  event.target.reset();
+});
+
+showProducts();
+showCart();
+</script>
+</body>
+</html>
