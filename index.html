@@ -279,24 +279,28 @@ let cart = [];
 const money = amount => "Rs. " + amount.toLocaleString("en-PK");
 
 
+
 function showProducts(category="All") {
   const filtered = category==="All"
     ? products
     : products.filter(p=>p.category===category);
 
-  const productImages = {
-    1:"https://images.unsplash.com/photo-1517842645767-c639042777db?w=600",
-    2:"https://images.unsplash.com/photo-1455390582262-044cdead277a?w=600",
-    3:"https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=600",
-    4:"https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=600",
-    5:"https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=600",
-    6:"https://images.unsplash.com/photo-1517842645767-c639042777db?w=600",
-    7:"https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600",
-    8:"https://images.unsplash.com/photo-1512820790803-83ca734da794?w=600",
-    9:"https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=600",
-    10:"https://images.unsplash.com/photo-1455390582262-044cdead277a?w=600",
-    11:"https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=600"
-  };
+  document.getElementById("products").innerHTML =
+    filtered.map(p=>`
+      <article class="product">
+        <div class="product-art" style="font-size:75px;">
+          ${p.emoji}
+        </div>
+        <h3>${p.name}</h3>
+        <p>${p.desc}</p>
+        <div class="price">${money(p.price)}</div>
+        <button onclick="addToCart(${p.id})">
+          Add to Cart
+        </button>
+      </article>
+    `).join("");
+}
+
 
   document.getElementById("products").innerHTML =
     filtered.map(p=>`
