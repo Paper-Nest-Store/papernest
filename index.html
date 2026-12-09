@@ -77,6 +77,24 @@
     footer .brand{color:#fff}
     footer p{font-size:12px;color:#ddcbc2}
     .footer-links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;font-size:13px;margin:15px 0}
+    .shop-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:-8px 0 16px}
+    .sort-select{border:1px solid var(--line);background:var(--paper);border-radius:24px;padding:9px 13px;color:var(--brown)}
+    .faq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .faq-grid details{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+    .faq-grid summary{cursor:pointer;font-weight:bold;color:var(--brown)}
+    .faq-grid details p{color:var(--muted);font-size:14px;margin-bottom:0}
+    .footer-inner{max-width:1180px;margin:auto;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:30px;text-align:left;align-items:start}
+    .footer-logo{width:185px;height:auto;max-height:70px;object-fit:contain;object-position:left center}
+    .footer-col h3{font-size:17px;color:#fff;margin:4px 0 12px}
+    .footer-col p,.footer-col a{font-size:13px;color:#ddcbc2}
+    .footer-col a{display:block;margin:7px 0}
+    .footer-bottom{max-width:1180px;margin:25px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);text-align:center}
+    .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--brown);color:white;padding:11px 18px;border-radius:30px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;z-index:80;font-size:13px}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    .back-top{position:fixed;right:18px;bottom:18px;width:42px;height:42px;border:0;border-radius:50%;background:var(--rose);color:#fff;font-size:20px;cursor:pointer;box-shadow:var(--shadow);z-index:15;display:none}
+    .back-top.show{display:block}
+    :focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+    @media(max-width:650px){.footer-inner{grid-template-columns:1fr;text-align:center;gap:16px}.footer-logo{object-position:center}.faq-grid{grid-template-columns:1fr}.footer-col a{display:inline-block;margin:6px 9px}}
     .modal-backdrop{display:none;position:fixed;inset:0;background:rgba(28,20,17,.55);z-index:50;align-items:center;justify-content:center;padding:15px}
     .modal-backdrop.open{display:flex}
     .modal{background:var(--paper);width:min(540px,100%);max-height:90vh;overflow:auto;border-radius:20px;padding:24px;box-shadow:0 20px 70px rgba(0,0,0,.2)}
@@ -148,7 +166,11 @@
           <button class="filter-button" data-category="Bundles">Bundles</button>
         </div>
         <input class="search" id="search" type="search" placeholder="Search stationery..." aria-label="Search products">
+        <select class="sort-select" id="sort" aria-label="Sort products">
+          <option value="featured">Sort: Featured</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option><option value="az">Name: A to Z</option>
+        </select>
       </div>
+      <div class="shop-meta"><span id="product-count" aria-live="polite">11 products</span><span>Prices shown in Pakistani rupees (Rs.)</span></div>
       <div class="product-grid" id="products"></div>
     </section>
 
@@ -222,13 +244,27 @@
     </section>
   </main>
 
+  <section class="section" id="faqs">
+    <div class="section-heading"><div class="eyebrow">A few helpful details</div><h2>Frequently Asked Questions</h2><p>Quick answers about this student demonstration store.</p></div>
+    <div class="faq-grid">
+      <details><summary>Can I place a real order?</summary><p>No. Paper Nest is a student project demo. Checkout is simulated and no payment or real order is processed.</p></details>
+      <details><summary>Are the listed prices final?</summary><p>Prices are illustrative sample prices in Pakistani rupees and are used only to demonstrate the shopping experience.</p></details>
+      <details><summary>Does the bulk enquiry form send my details?</summary><p>No. The form only displays a demo confirmation. It does not send or save the information you enter.</p></details>
+      <details><summary>How are bulk discounts applied?</summary><p>The displayed 5%, 10% and 15% tiers are proposed examples for the project. They are not automatically calculated at checkout.</p></details>
+    </div>
+  </section>
+  </main>
+
   <footer>
-    <div class="brand">PaperNest ♡</div>
-    <p>Make every page beautiful.</p>
-    <div class="footer-links"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#about">Our Story</a><a href="#business">Bulk Orders</a></div>
-    <p>Student project demo store · Prices are illustrative · No real payments are collected</p>
-    <p>Product photographs: Pexels contributors. See photo links in the source code.</p>
+    <div class="footer-inner">
+      <div class="footer-col"><img class="footer-logo" src="Paper%20Nest%20Stationery%20Logo.png" alt="Paper Nest Stationery logo"><p>Make every page beautiful. Thoughtful stationery for study, work and everyday creativity.</p></div>
+      <div class="footer-col"><h3>Explore</h3><a href="#home">Home</a><a href="#shop">Shop the collection</a><a href="#about">Our story</a><a href="#business">Bulk orders</a><a href="#faqs">FAQs</a></div>
+      <div class="footer-col"><h3>Project information</h3><p>This website is a student e-commerce demonstration. Prices and bulk discounts are illustrative. No real orders, payments or enquiries are processed.</p></div>
+    </div>
+    <div class="footer-bottom"><p>© <span id="year"></span> Paper Nest · Student project demo store</p><p>Product photographs credited to their respective Pexels contributors in the website source.</p></div>
   </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <button class="back-top" id="back-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
   <div class="modal-backdrop" id="cart-modal" onclick="backdropClose(event)">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cart-title">
@@ -372,10 +408,15 @@ const products = [
     function showProducts(category = activeCategory) {
       activeCategory = category;
       const term = document.getElementById("search").value.trim().toLowerCase();
+      const sort = document.getElementById("sort")?.value || "featured";
       const filtered = products.filter(p =>
         (category === "All" || p.category === category) &&
         (p.name.toLowerCase().includes(term) || p.desc.toLowerCase().includes(term))
       );
+      if (sort === "low") filtered.sort((a,b) => a.price-b.price);
+      if (sort === "high") filtered.sort((a,b) => b.price-a.price);
+      if (sort === "az") filtered.sort((a,b) => a.name.localeCompare(b.name));
+      document.getElementById("product-count").textContent = filtered.length + (filtered.length === 1 ? " product found" : " products found");
       document.getElementById("products").innerHTML = filtered.length ? filtered.map(p => `
         <article class="product">
           <div class="product-image-wrap">
@@ -403,12 +444,25 @@ const products = [
       if (btn) showProducts(btn.dataset.category);
     });
     document.getElementById("search").addEventListener("input", () => showProducts(activeCategory));
+    document.getElementById("sort").addEventListener("change", () => showProducts(activeCategory));
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(window.paperNestToastTimer);
+      window.paperNestToastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+    document.getElementById("year").textContent = new Date().getFullYear();
+    window.addEventListener("scroll", () => document.getElementById("back-top").classList.toggle("show", window.scrollY > 450));
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeCart(); });
 
     function addToCart(id) {
       const found = cart.find(item => item.id === id);
       if (found) found.qty++;
       else cart.push({id,qty:1});
       updateCart();
+      const product = products.find(p => p.id === id);
+      showToast(product.name + " added to your bag");
     }
     function updateCart() {
       const count = cart.reduce((sum,item) => sum + item.qty, 0);
@@ -465,7 +519,7 @@ const products = [
     function finishOrder() { closeCart(); document.getElementById("checkout-form").reset(); }
     document.getElementById("business-form").addEventListener("submit", e => {
       e.preventDefault();
-      alert("Thank you! Your demo bulk enquiry has been recorded for this demonstration. No information was actually sent or stored.");
+      alert("Thank you for trying the Paper Nest bulk enquiry demo. Your information has not been sent or stored.");
       e.target.reset();
     });
     showProducts("All");
