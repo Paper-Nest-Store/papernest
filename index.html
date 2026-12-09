@@ -231,19 +231,109 @@
   </div>
 
   <script>
-    const products = [
-      {id:1,name:"Classic Notebook",category:"Stationery",price:350,desc:"A simple notebook for everyday notes.",image:"https://images.pexels.com/photos/5712455/pexels-photo-5712455.jpeg?auto=compress&cs=tinysrgb&w=900",credit:"https://www.pexels.com/photo/a-notebooks-and-pen-5712455/"},
-      {id:2,name:"Gel Pen",category:"Stationery",price:100,desc:"Smooth writing for study and work.",image:"https://images.pexels.com/photos/7657385/pexels-photo-7657385.jpeg?auto=compress&cs=tinysrgb&w=900",credit:"https://www.pexels.com/photo/close-up-shot-of-ballpens-on-a-notebook-7657385/"},
-      {id:3,name:"Highlighter Set",category:"Stationery",price:400,desc:"Add colour to your important notes.",image:"https://images.pexels.com/photos/5848541/pexels-photo-5848541.jpeg?auto=compress&cs=tinysrgb&w=900",credit:"https://www.pexels.com/photo/opened-copybook-with-pen-and-highlighters-5848541/"},
-      {id:4,name:"Sticky Notes",category:"Stationery",price:200,desc:"Little reminders to stay organised.",image:"https://images.pexels.com/photos/7394712/pexels-photo-7394712.jpeg?auto=compress&cs=tinysrgb&w=900",credit:"https://www.pexels.com/photo/pink-sticky-notes-and-notepad-on-white-surface-7394712/"},
-      {id:5,name:"Weekly Planner",category:"Planning",price:500,desc:"Plan your week one day at a time.",image:"https://images.pexels.com/photos/5594266/pexels-photo-5594266.jpeg?auto=compress&cs=tinysrgb&w=900",credit:"https://www.pexels.com/photo/planner-paper-clips-pencils-and-sticky-notes-lying-on-white-surface-5594266/"},
-      {id:6,name:"Journal",category:"Planning",price:600,desc:"A space for thoughts and ideas.",image:"https://images.pexels.com/photos/8548382/pexels-photo-8548382.jpeg?auto=compress&cs=tinysrgb&w=900",credit:"https://www.pexels.com/photo/a-person-writing-on-a-notebook-8548382/"},
-      {id:7,name:"Pencil Pouch",category:"Accessories",price:450,desc:"Keep your stationery together.",image:"https://images.pexels.com/photos/3731255/pexels-photo-3731255.jpeg?auto=compress&cs=tinysrgb&w=900",credit:"https://www.pexels.com/photo/person-holding-blue-pouch-and-colored-pencils-3731255/"},
-      {id:8,name:"Bookmark Set",category:"Accessories",price:150,desc:"A pretty companion for your books.",image:"https://images.pexels.com/photos/29391653/pexels-photo-29391653.jpeg?auto=compress&cs=tinysrgb&w=900",credit:"https://www.pexels.com/photo/close-up-of-book-with-flower-bookmark-29391653/"},
-      {id:9,name:"Desk Organizer",category:"Accessories",price:700,desc:"Keep your workspace neat.",image:"https://images.pexels.com/photos/33619266/pexels-photo-33619266.jpeg?auto=compress&cs=tinysrgb&w=900",credit:"https://www.pexels.com/photo/organized-office-desk-with-supplies-33619266/"},
-      {id:10,name:"Student Study Kit",category:"Bundles",price:1200,desc:"A useful stationery starter bundle.",image:"https://images.pexels.com/photos/28503364/pexels-photo-28503364.jpeg?auto=compress&cs=tinysrgb&w=900",credit:"https://www.pexels.com/photo/school-supplies-arrangement-with-notebook-and-tablet-28503354/"},
-      {id:11,name:"Office Stationery Kit",category:"Bundles",price:2500,desc:"A sample package for office essentials.",image:"https://images.pexels.com/photos/7054730/pexels-photo-7054730.jpeg?auto=compress&cs=tinysrgb&w=900",credit:"https://www.pexels.com/photo/a-flatlay-office-stationery-materials-on-organizers-7054730/"}
-    ];
+   
+const products = [
+  {
+    id: 1,
+    name: "Classic Notebook",
+    category: "Stationery",
+    price: 350,
+    desc: "A versatile notebook for class notes, daily tasks, ideas and everyday writing.",
+    image: "https://images.pexels.com/photos/5712455/pexels-photo-5712455.jpeg?auto=compress&cs=tinysrgb&w=900",
+    credit: "https://www.pexels.com/photo/a-notebooks-and-pen-5712455/"
+  },
+  {
+    id: 2,
+    name: "Gel Pen",
+    category: "Stationery",
+    price: 100,
+    desc: "Enjoy smooth and comfortable writing with a pen perfect for studying and everyday use.",
+    image: "https://images.pexels.com/photos/7657385/pexels-photo-7657385.jpeg?auto=compress&cs=tinysrgb&w=900",
+    credit: "https://www.pexels.com/photo/close-up-shot-of-ballpens-on-a-notebook-7657385/"
+  },
+  {
+    id: 3,
+    name: "Highlighter Set",
+    category: "Stationery",
+    price: 400,
+    desc: "Make important information stand out with colourful highlighters for notes and revision.",
+    image: "https://images.pexels.com/photos/5848541/pexels-photo-5848541.jpeg?auto=compress&cs=tinysrgb&w=900",
+    credit: "https://www.pexels.com/photo/opened-copybook-with-pen-and-highlighters-5848541/"
+  },
+  {
+    id: 4,
+    name: "Sticky Notes",
+    category: "Stationery",
+    price: 200,
+    desc: "Keep reminders, to-do lists and important messages organised with handy sticky notes.",
+    image: "https://images.pexels.com/photos/7394712/pexels-photo-7394712.jpeg?auto=compress&cs=tinysrgb&w=900",
+    credit: "https://www.pexels.com/photo/pink-sticky-notes-and-notepad-on-white-surface-7394712/"
+  },
+  {
+    id: 5,
+    name: "Weekly Planner",
+    category: "Planning",
+    price: 500,
+    desc: "Organise your weekly schedule, track tasks and plan your goals with ease.",
+    image: "https://images.pexels.com/photos/5594266/pexels-photo-5594266.jpeg?auto=compress&cs=tinysrgb&w=900",
+    credit: "https://www.pexels.com/photo/planner-paper-clips-pencils-and-sticky-notes-lying-on-white-surface-5594266/"
+  },
+  {
+    id: 6,
+    name: "Journal",
+    category: "Planning",
+    price: 600,
+    desc: "A personal space to express thoughts, record memories and explore creative ideas.",
+    image: "https://images.pexels.com/photos/8548382/pexels-photo-8548382.jpeg?auto=compress&cs=tinysrgb&w=900",
+    credit: "https://www.pexels.com/photo/a-person-writing-on-a-notebook-8548382/"
+  },
+  {
+    id: 7,
+    name: "Pencil Pouch",
+    category: "Accessories",
+    price: 450,
+    desc: "Keep your pens, pencils and small stationery essentials neatly organised.",
+    image: "https://images.pexels.com/photos/3731255/pexels-photo-3731255.jpeg?auto=compress&cs=tinysrgb&w=900",
+    credit: "https://www.pexels.com/photo/person-holding-blue-pouch-and-colored-pencils-3731255/"
+  },
+  {
+    id: 8,
+    name: "Bookmark Set",
+    category: "Accessories",
+    price: 150,
+    desc: "Add a charming touch to your reading routine while keeping track of your favourite pages.",
+    image: "https://images.pexels.com/photos/29391653/pexels-photo-29391653.jpeg?auto=compress&cs=tinysrgb&w=900",
+    credit: "https://www.pexels.com/photo/close-up-of-book-with-flower-bookmark-29391653/"
+  },
+  {
+    id: 9,
+    name: "Desk Organizer",
+    category: "Accessories",
+    price: 700,
+    desc: "Keep your stationery and workspace essentials organised and easy to access.",
+    image: "https://images.pexels.com/photos/33619266/pexels-photo-33619266.jpeg?auto=compress&cs=tinysrgb&w=900",
+    credit: "https://www.pexels.com/photo/organized-office-desk-with-supplies-33619266/"
+  },
+  {
+    id: 10,
+    name: "Student Study Kit",
+    category: "Bundles",
+    price: 1200,
+    desc: "A convenient stationery bundle designed to support students with their everyday study needs.",
+    image: "https://images.pexels.com/photos/28503364/pexels-photo-28503364.jpeg?auto=compress&cs=tinysrgb&w=900",
+    credit: "https://www.pexels.com/photo/school-supplies-arrangement-with-notebook-and-tablet-28503354/"
+  },
+  {
+    id: 11,
+    name: "Office Stationery Kit",
+    category: "Bundles",
+    price: 2500,
+    desc: "A practical collection of stationery essentials for everyday office tasks and workplace organisation.",
+    image: "https://images.pexels.com/photos/7054730/pexels-photo-7054730.jpeg?auto=compress&cs=tinysrgb&w=900",
+    credit: "https://www.pexels.com/photo/a-flatlay-office-stationery-materials-on-organizers-7054730/"
+  }
+];
+
 
     let cart = [];
     let activeCategory = "All";
